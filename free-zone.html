@@ -71,6 +71,7 @@ h1,h2{margin:0 0 10px;text-align:center}
 .btn{display:block;width:100%;margin-top:14px;border:0;border-radius:14px;padding:14px;font:inherit;font-size:17px;font-weight:700;color:var(--btn-txt);background:linear-gradient(120deg,var(--acc),var(--acc2));cursor:pointer;text-align:center;text-decoration:none;transition:transform .2s,opacity .3s,box-shadow .3s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 6px 22px color-mix(in srgb,var(--acc) 60%,transparent)}
 .btn[disabled]{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+.go{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border:0;font:inherit;font-size:17px;font-weight:700;width:100%}
 .links .btn{margin-top:12px;display:flex;justify-content:space-between;align-items:center;padding:15px 18px}
 .quote{margin-top:24px;text-align:center;line-height:2.1;font-weight:700;color:var(--acc2)}
 body.girl .quote{color:#c2185b}
@@ -124,7 +125,7 @@ body.girl .quote{color:#c2185b}
   <div class="card links">
     <h2 class="title">FREE ZONE</h2>
     <p class="sub">خوش اومدی! از اینجا وارد شو 👇</p>
-    <a class="btn" target="_blank" rel="noopener" href="https://platoapp.com/link/9v45s3e66tnd"><span>گپ FREE ZONE Waiting</span><span>♠</span></a>
+    <button class="btn go" id="enter" type="button"><span>ورود به گپ Free Zone</span><span>♠</span></button>
     <a class="btn" target="_blank" rel="noopener" href="https://t.me/free_zone111"><span>گروه تلگرام</span><span>✈</span></a>
     <a class="btn" target="_blank" rel="noopener" href="https://ble.ir/freezone1"><span>گروه بله</span><span>♣</span></a>
     <a class="btn" target="_blank" rel="noopener" href="https://platoapp.com/link/2mhtym4omn75p"><span>گروه FREE ZONE AURA</span><span>♦</span></a>
@@ -160,6 +161,11 @@ body.girl .quote{color:#c2185b}
     }
   }
   document.querySelectorAll('.choice').forEach(function(b){b.addEventListener('click',function(){theme(b.dataset.g);show('s-rules');check()})});
+  // protected entry button: no href, link is assembled only at click time
+  var parts=['htt','ps://pla','toapp.','com/li','nk/n1e','rvux5s','p03'];
+  var en=$('enter');
+  en.addEventListener('click',function(){var w=window.open(parts.join(''),'_blank','noopener');if(!w){location.href=parts.join('')}});
+  ['contextmenu','dragstart','selectstart','copy','cut'].forEach(function(ev){en.addEventListener(ev,function(e){e.preventDefault()})});
   // rules
   var box=$('rules'),chk=$('chk'),nx=$('next');
   function check(){if(box.scrollTop+box.clientHeight>=box.scrollHeight-10){chk.disabled=false;$('agree').classList.add('on');$('hint').style.visibility='hidden'}}
